@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Akun | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto -mt-px grid min-h-[calc(100vh-140px)] max-w-none lg:grid-cols-2">
+  <section class="hidden flex-col justify-between bg-brand p-12 text-white lg:flex">
+    <a href="index.html" class="text-xl font-extrabold">Peduli Bersama</a>
+    <div><h1 class="max-w-md text-4xl font-extrabold leading-tight">Gabung jadi bagian kebaikan</h1><p class="mt-4 max-w-md text-lg text-emerald-50/90">Buat akun untuk berdonasi lebih cepat, memantau donasimu, dan mendaftar sebagai relawan.</p></div>
+    <p class="text-sm text-emerald-100/80">Prototype tugas proyek UI/UX</p>
+  </section>
+  <section class="flex items-center justify-center px-4 py-12"><div class="w-full max-w-md">
+<h2 class="text-3xl font-extrabold">Buat akun</h2><p class="mt-1 text-slate-600">Gratis dan cuma butuh satu menit.</p>
+<form id="form" class="mt-6 space-y-4" novalidate>
+  <div><label for="nama" class="mb-1.5 block text-sm font-bold">Nama lengkap</label><input id="nama" autocomplete="name" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+  <div><label for="email" class="mb-1.5 block text-sm font-bold">Email</label><input id="email" type="email" autocomplete="email" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+  <div><label for="wa" class="mb-1.5 block text-sm font-bold">Nomor WhatsApp</label><input id="wa" inputmode="tel" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" placeholder="08xx xxxx xxxx"></div>
+  <div><label for="pw" class="mb-1.5 block text-sm font-bold">Kata sandi</label><input id="pw" type="password" autocomplete="new-password" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" placeholder="Minimal 6 karakter"></div>
+  <div><label for="pw2" class="mb-1.5 block text-sm font-bold">Ulangi kata sandi</label><input id="pw2" type="password" autocomplete="new-password" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+  <label class="flex items-center gap-2 text-sm"><input id="setuju" type="checkbox" class="h-4 w-4 accent-[#0F6B5C]"> Saya setuju dengan syarat dan ketentuan</label>
+  <p id="err" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+  <button class="w-full rounded-lg bg-accent py-3 font-bold text-slate-900 hover:brightness-95">Daftar</button>
+</form>
+<p class="mt-5 text-center text-sm text-slate-600">Sudah punya akun? <a href="login.html" class="font-bold text-brand underline">Masuk</a></p>
+<div class="mt-5 rounded-xl bg-brand-soft p-4 text-sm">Akun baru otomatis berperan sebagai donatur dan relawan. Akun admin dibuat oleh pengelola.</div>
+</div></section>
+</main>
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('');
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  let msg = '';
+  if (!v('nama').trim()) msg = 'Nama lengkap wajib diisi.';
+  else if (!/^\S+@\S+\.\S+$/.test(v('email').trim())) msg = 'Format email belum benar.';
+  else if (!/^[0-9+\-\s]{9,16}$/.test(v('wa').trim())) msg = 'Nomor WhatsApp belum benar.';
+  else if (v('pw').length < 6) msg = 'Kata sandi minimal 6 karakter.';
+  else if (v('pw') !== v('pw2')) msg = 'Ulangi kata sandi tidak sama.';
+  else if (!document.getElementById('setuju').checked) msg = 'Centang persetujuan syarat dan ketentuan.';
+  if (msg) return Site.err('err', msg);
+  const r = Auth.register({ nama: v('nama'), email: v('email'), wa: v('wa'), password: v('pw') });
+  if (r.error) return Site.err('err', r.error);
+  Site.toast('Akun berhasil dibuat. Silakan masuk.'); setTimeout(() => location.href = 'login.html', 1200);
+});
+
+</script>
+</body>
+</html>

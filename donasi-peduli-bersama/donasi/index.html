@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | Peduli Bersama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' },
+            accent: '#F2A33A'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<section class="bg-brand text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
+    <div class="space-y-5">
+      <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl">Berbagi kebaikan, bersama kita peduli</h1>
+      <p class="max-w-xl text-lg text-emerald-50/90">Salurkan donasi dan bergabung sebagai relawan untuk membantu sesama. Setiap rupiah dilaporkan secara terbuka.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="kampanye.html" class="rounded-lg bg-accent px-6 py-3 font-bold text-slate-900 hover:brightness-95">Donasi Sekarang</a>
+        <a href="kegiatan.html" class="rounded-lg border-2 border-white px-6 py-3 font-bold hover:bg-white/10">Jadi Relawan</a>
+      </div>
+    </div>
+    <div id="carousel" class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-brand-dark shadow-xl" aria-roledescription="carousel">
+      <div id="slides"></div>
+      <button id="prev" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl font-bold text-brand shadow" aria-label="Slide sebelumnya">&lsaquo;</button>
+      <button id="next" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xl font-bold text-brand shadow" aria-label="Slide berikutnya">&rsaquo;</button>
+      <div id="dots" class="absolute bottom-3 left-0 right-0 flex justify-center gap-2"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto -mt-10 max-w-6xl px-4">
+  <div id="stats" class="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm md:grid-cols-4"></div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pt-16">
+  <div class="mb-6 flex items-end justify-between">
+    <h2 class="text-3xl font-extrabold">Kampanye unggulan</h2>
+    <a href="kampanye.html" class="font-bold text-brand hover:underline">Lihat semua</a>
+  </div>
+  <div id="featured" class="grid gap-6 md:grid-cols-3"></div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pt-16">
+  <h2 class="text-3xl font-extrabold">Cara kami membantu</h2>
+  <p class="mt-2 max-w-2xl text-slate-600">Tiga layanan utama yang kami jalankan bersama donatur dan relawan.</p>
+  <div class="mt-6 grid gap-6 md:grid-cols-3" id="layanan"></div>
+</section>
+
+<section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-16 md:grid-cols-2">
+  <button id="video-btn" class="group relative aspect-video overflow-hidden rounded-2xl bg-brand-dark text-left shadow-md" aria-label="Putar video profil">
+    <img id="video-poster" alt="Cuplikan video profil" class="h-full w-full object-cover opacity-90 transition group-hover:opacity-100">
+    <span class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-2xl text-slate-900 shadow-lg">&#9654;</span>
+  </button>
+  <div class="space-y-4">
+    <h2 class="text-3xl font-extrabold">Lihat aksi kami</h2>
+    <p class="text-slate-600">Tonton dokumentasi singkat tentang siapa yang kami bantu, bagaimana donasi disalurkan, dan peran relawan di lapangan.</p>
+    <button id="video-btn2" class="rounded-lg bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark">Tonton video</button>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 pt-16">
+  <div class="mb-6 flex items-end justify-between">
+    <h2 class="text-3xl font-extrabold">Kegiatan terbaru</h2>
+    <a href="kegiatan.html" class="font-bold text-brand hover:underline">Lihat semua</a>
+  </div>
+  <div id="kegiatan" class="grid gap-4"></div>
+</section>
+
+<section class="mt-16 border-y border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-14 text-center">
+    <h2 class="text-3xl font-extrabold">Cara berdonasi</h2>
+    <ol class="mt-8 grid gap-6 md:grid-cols-4">
+      <li>
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-white">1</span>
+        <p class="mt-3 font-bold">Pilih kampanye</p>
+      </li>
+      <li>
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-white">2</span>
+        <p class="mt-3 font-bold">Isi nominal donasi</p>
+      </li>
+      <li>
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-white">3</span>
+        <p class="mt-3 font-bold">Bayar lewat QRIS atau transfer</p>
+      </li>
+      <li>
+        <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand text-lg font-extrabold text-white">4</span>
+        <p class="mt-3 font-bold">Unggah bukti, tunggu verifikasi</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+  <div class="w-full max-w-3xl rounded-2xl bg-white p-4">
+    <div class="mb-3 flex items-center justify-between">
+      <h3 class="font-bold">Video profil Peduli Bersama</h3>
+      <button id="video-close" class="rounded-lg border px-3 py-1 text-sm font-bold" aria-label="Tutup">Tutup</button>
+    </div>
+    <video id="video" controls class="aspect-video w-full rounded-lg bg-black">
+      <source src="assets/video/Video.mp4" type="video/mp4">
+    </video>
+    <p id="video-msg" class="mt-3 hidden rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+      Video belum tersedia. Letakkan file <code>profil.mp4</code> di folder <code>assets/video/</code>.
+    </p>
+  </div>
+</div>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+  Site.init('beranda');
+
+  /* Carousel */
+  const slides = [
+    { src: 'assets/img/dokumentasi-sosial-1.png', cap: 'Dokumentasi kegiatan sosial 1' },
+    { src: 'assets/img/dokumentasi-sosial-2.png', cap: 'Dokumentasi kegiatan sosial 2' },
+    { src: 'assets/img/dokumentasi-sosial-3.png', cap: 'Dokumentasi kegiatan sosial 3' }
+  ];
+  let cur = 0, timer;
+  const sl = document.getElementById('slides');
+  const dots = document.getElementById('dots');
+
+  sl.innerHTML = slides.map((s, i) =>
+    `<figure class="absolute inset-0 transition-opacity duration-500 ${i ? 'opacity-0' : ''}" data-i="${i}"><img src="${s.src}" alt="${s.cap}" class="h-full w-full object-cover"><figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-10 pt-12 text-sm font-semibold text-white">${s.cap}</figcaption></figure>`
+  ).join('');
+  dots.innerHTML = slides.map((_, i) =>
+    `<button data-d="${i}" class="h-2 rounded-full bg-white/60 transition-all" aria-label="Slide ${i + 1}"></button>`
+  ).join('');
+
+  function show(n) {
+    cur = (n + slides.length) % slides.length;
+    sl.querySelectorAll('figure').forEach((f, i) => f.classList.toggle('opacity-0', i !== cur));
+    dots.querySelectorAll('button').forEach((d, i) => {
+      d.style.width = i === cur ? '28px' : '8px';
+      d.style.background = i === cur ? '#F2A33A' : 'rgba(255,255,255,.6)';
+    });
+  }
+
+  function auto() {
+    clearInterval(timer);
+    timer = setInterval(() => show(cur + 1), 5000);
+  }
+
+  document.getElementById('prev').onclick = () => {
+    show(cur - 1);
+    auto();
+  };
+  document.getElementById('next').onclick = () => {
+    show(cur + 1);
+    auto();
+  };
+  dots.onclick = e => {
+    const d = e.target.dataset.d;
+    if (d !== undefined) {
+      show(+d);
+      auto();
+    }
+  };
+  show(0);
+  auto();
+
+  /* Statistik */
+  const cs = DB.all('campaigns');
+  const dn = DB.all('donations').filter(d => d.status === 'Terverifikasi');
+  const total = cs.reduce((a, c) => a + c.terkumpul, 0);
+  document.getElementById('stats').innerHTML = [
+    [U.rupiah(total), 'Donasi terkumpul'],
+    [dn.length, 'Donasi terverifikasi'],
+    [DB.all('volunteers').filter(v => v.status === 'Disetujui').length, 'Relawan aktif'],
+    [cs.filter(c => c.status === 'Aktif').length, 'Kampanye aktif']
+  ].map(s =>
+    `<div><div class="text-2xl font-extrabold text-brand md:text-3xl">${s[0]}</div><div class="text-sm text-slate-600">${s[1]}</div></div>`
+  ).join('');
+
+  /* Kampanye unggulan + kegiatan */
+  document.getElementById('featured').innerHTML = cs
+    .filter(c => c.status === 'Aktif')
+    .sort((a, b) => U.persen(b.terkumpul, b.target) - U.persen(a.terkumpul, a.target))
+    .slice(0, 3)
+    .map(Site.cardKampanye)
+    .join('');
+  document.getElementById('kegiatan').innerHTML = DB.all('activities')
+    .filter(a => a.status === 'Dibuka')
+    .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
+    .slice(0, 2)
+    .map(Site.cardKegiatan)
+    .join('');
+
+  /* Layanan */
+  document.getElementById('layanan').innerHTML = [
+    ['cara-membantu-donasi.png', 'Donasi online transparan', 'Pilih kampanye, donasi lewat QRIS atau transfer, dan pantau status verifikasinya di akunmu.'],
+    ['cara-membantu-penyaluran.png', 'Relawan terjun langsung', 'Daftar kegiatan sosial terdekat, pilih peran, dan bergabung bersama relawan lain.'],
+    ['cara-membantu-laporan.png', 'Laporan terbuka', 'Progres kampanye dan penyaluran dana dipublikasikan lewat berita dan laporan berkala.']
+  ].map((l, i) =>
+    `<article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><img src="assets/img/${l[0]}" onerror="this.onerror=null;this.src='assets/img/s${(i % 3) + 1}.png'" alt="${U.esc(l[1])}" loading="lazy" class="h-40 w-full bg-brand-soft object-cover"><div class="p-5"><h3 class="text-lg font-bold">${l[1]}</h3><p class="mt-2 text-sm text-slate-600">${l[2]}</p></div></article>`
+  ).join('');
+
+  /* Video */
+  document.getElementById('video-poster').src = 'assets/img/relawan.jpg';
+  const vm = document.getElementById('video-modal');
+  const vid = document.getElementById('video');
+  const openV = () => {
+    vm.classList.remove('hidden');
+    vm.classList.add('flex');
+  };
+  const closeV = () => {
+    vid.pause();
+    vm.classList.add('hidden');
+    vm.classList.remove('flex');
+  };
+
+  document.getElementById('video-btn').onclick = openV;
+  document.getElementById('video-btn2').onclick = openV;
+  document.getElementById('video-close').onclick = closeV;
+  vm.onclick = e => {
+    if (e.target === vm) closeV();
+  };
+  vid.querySelector('source').addEventListener('error', () =>
+    document.getElementById('video-msg').classList.remove('hidden')
+  );
+
+</script>
+</body>
+</html>

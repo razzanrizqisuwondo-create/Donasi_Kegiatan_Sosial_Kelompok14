@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Kampanye | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main id="root" class="mx-auto max-w-6xl px-4 py-10"></main>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('kampanye');
+const c = U.kampanye(U.qs('id')), root = document.getElementById('root');
+if (!c || c.status === 'Draft') {
+  root.innerHTML = '<div class="rounded-2xl bg-white p-10 text-center"><h1 class="text-2xl font-extrabold">Kampanye tidak ditemukan</h1><a href="kampanye.html" class="mt-4 inline-block font-bold text-brand underline">Kembali ke daftar kampanye</a></div>';
+} else {
+  document.title = c.judul + ' | Peduli Bersama';
+  const p = U.persen(c.terkumpul, c.target);
+  const donors = DB.all('donations').filter(d => d.campaignId == c.id && d.status === 'Terverifikasi').sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 5);
+  const paras = (c.cerita || c.deskripsi || '').split('\n').filter(Boolean).map(t => `<p class="leading-7">${U.esc(t)}</p>`).join('');
+  root.innerHTML = `<p class="text-sm text-slate-500"><a href="index.html" class="hover:underline">Beranda</a> / <a href="kampanye.html" class="hover:underline">Kampanye</a> / ${U.esc(c.judul)}</p>
+  <div class="mt-4 grid gap-8 lg:grid-cols-[1fr_380px]">
+    <div class="space-y-6">
+      <img src="${U.fotoKampanye(c)}" onerror="this.onerror=null;this.src='${U.lokal(c.id)}'" alt="${U.esc(c.judul)}" class="aspect-[16/9] w-full rounded-2xl bg-brand-soft object-cover">
+      <div><span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">${U.esc(c.kategori)}</span>
+        <h1 class="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">${U.esc(c.judul)}</h1>
+        <p class="mt-2 text-sm text-slate-600">Diselenggarakan oleh <b>Yayasan Peduli Bersama</b> &middot; Terverifikasi</p></div>
+      <section class="space-y-3 rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-xl font-extrabold">Cerita kampanye</h2>${paras}</section>
+    </div>
+    <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+      <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div><div class="text-3xl font-extrabold text-brand">${U.rupiah(c.terkumpul)}</div><div class="text-sm text-slate-600">terkumpul dari target ${U.rupiah(c.target)}</div></div>
+        <div class="h-2.5 overflow-hidden rounded-full bg-slate-200"><div class="h-2.5 rounded-full bg-brand" style="width:${p}%"></div></div>
+        <div class="flex justify-between text-sm text-slate-600"><span><b>${p}%</b> tercapai</span><span>${c.status === 'Selesai' ? 'Kampanye selesai' : '<b>' + U.sisaHari(c.deadline) + '</b> hari lagi'}</span></div>
+        ${c.status === 'Selesai' ? '' : `<a href="donasi.html?id=${c.id}" class="block rounded-lg bg-accent py-3 text-center font-bold text-slate-900 hover:brightness-95">Donasi Sekarang</a>`}
+        <button id="share" class="w-full rounded-lg border border-brand py-3 font-bold text-brand hover:bg-brand-soft">Salin tautan kampanye</button>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6"><h2 class="font-extrabold">Donatur terbaru</h2>
+        <ul class="mt-3 space-y-3 text-sm">${donors.length ? donors.map(d => `<li class="flex justify-between"><span><b>${d.anonim ? 'Hamba Allah' : U.esc(d.donatur)}</b><br><span class="text-slate-500">${U.tgl(d.tanggal)}</span></span><b class="text-brand">${U.rupiah(d.nominal)}</b></li>`).join('') : '<li class="text-slate-500">Belum ada donasi terverifikasi.</li>'}</ul></div>
+    </aside></div>`;
+  document.getElementById('share').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(location.href); Site.toast('Tautan disalin.'); };
+}
+
+</script>
+</body>
+</html>

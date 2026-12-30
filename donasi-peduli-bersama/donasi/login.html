@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto -mt-px grid min-h-[calc(100vh-140px)] max-w-none lg:grid-cols-2">
+  <section class="hidden flex-col justify-between bg-brand p-12 text-white lg:flex">
+    <a href="index.html" class="text-xl font-extrabold">Peduli Bersama</a>
+    <div><h1 class="max-w-md text-4xl font-extrabold leading-tight">Selamat datang kembali</h1><p class="mt-4 max-w-md text-lg text-emerald-50/90">Masuk untuk melihat riwayat donasi dan kegiatan relawanmu, atau mengelola situs bila kamu admin.</p></div>
+    <p class="text-sm text-emerald-100/80">Prototype tugas proyek UI/UX</p>
+  </section>
+  <section class="flex items-center justify-center px-4 py-12"><div class="w-full max-w-md">
+<h2 class="text-3xl font-extrabold">Masuk</h2><p class="mt-1 text-slate-600">Gunakan email dan kata sandi akunmu.</p>
+<form id="form" class="mt-6 space-y-4" novalidate>
+  <div><label for="email" class="mb-1.5 block text-sm font-bold">Email</label><input id="email" type="email" autocomplete="email" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" placeholder="nama@email.com"></div>
+  <div><label for="pw" class="mb-1.5 block text-sm font-bold">Kata sandi</label><div class="relative"><input id="pw" type="password" autocomplete="current-password" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 pr-20"><button type="button" id="toggle" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-brand">Tampilkan</button></div></div>
+  <p id="err" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+  <button class="w-full rounded-lg bg-accent py-3 font-bold text-slate-900 hover:brightness-95">Masuk</button>
+</form>
+<p class="mt-5 text-center text-sm text-slate-600">Belum punya akun? <a href="daftar.html" class="font-bold text-brand underline">Daftar</a></p>
+<div class="mt-6 rounded-xl bg-brand-soft p-4 text-sm leading-6"><b>Akun demo</b><br>Admin: admin@peduli.id / admin123 (masuk ke Dashboard Admin)<br>User: dewi@email.com / dewi123 (masuk ke Akun Saya)</div>
+</div></section>
+</main>
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('');
+if (Auth.user()) location.replace(Auth.user().role === 'admin' ? 'admin/index.html' : 'akun.html');
+document.getElementById('toggle').onclick = e => { const p = document.getElementById('pw'); p.type = p.type === 'password' ? 'text' : 'password'; e.target.textContent = p.type === 'password' ? 'Tampilkan' : 'Sembunyikan'; };
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = document.getElementById('email').value, pw = document.getElementById('pw').value;
+  if (!em || !pw) return Site.err('err', 'Email dan kata sandi wajib diisi.');
+  const u = Auth.login(em, pw);
+  if (!u) return Site.err('err', 'Email atau kata sandi salah.');
+  const next = U.qs('next');
+  location.href = u.role === 'admin' ? 'admin/index.html' : (next && /^[a-z-]+\.html$/.test(next) ? next : 'akun.html');
+});
+
+</script>
+</body>
+</html>

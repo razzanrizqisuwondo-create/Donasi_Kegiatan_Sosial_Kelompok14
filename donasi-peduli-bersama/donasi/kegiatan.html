@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kegiatan | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto max-w-6xl px-4 py-10">
+  <p class="text-sm text-slate-500"><a href="index.html" class="hover:underline">Beranda</a> / Kegiatan</p>
+  <h1 class="mt-2 text-4xl font-extrabold">Kegiatan sosial</h1>
+  <p class="mt-1 text-slate-600">Ikut terjun langsung dan jadi relawan.</p>
+  <div class="mt-6 flex gap-6 border-b border-slate-200" id="tabs"></div>
+  <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]">
+    <div id="list" class="grid content-start gap-4"></div>
+    <form id="form-relawan" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:sticky lg:top-24 lg:self-start" novalidate>
+      <div><h2 class="text-xl font-extrabold">Daftar jadi relawan</h2><p class="text-sm text-slate-600">Isi form ini, lalu tunggu konfirmasi dari pengurus.</p></div>
+      <div><label for="kg" class="mb-1.5 block text-sm font-bold">Kegiatan</label><select id="kg" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></select></div>
+      <div><label for="nama" class="mb-1.5 block text-sm font-bold">Nama lengkap</label><input id="nama" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+      <div><label for="email" class="mb-1.5 block text-sm font-bold">Email</label><input id="email" type="email" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+      <div><label for="wa" class="mb-1.5 block text-sm font-bold">Nomor WhatsApp</label><input id="wa" inputmode="tel" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></div>
+      <div><label for="peran" class="mb-1.5 block text-sm font-bold">Peran yang diminati</label><select id="peran" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><option>Logistik</option><option>Dokumentasi</option><option>Konsumsi</option><option>Pengajar</option><option>Pendamping</option></select></div>
+      <div><label for="alasan" class="mb-1.5 block text-sm font-bold">Alasan ingin bergabung (opsional)</label><textarea id="alasan" rows="3" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></textarea></div>
+      <label class="flex items-center gap-2 text-sm"><input id="hadir" type="checkbox" class="h-4 w-4 accent-[#0F6B5C]"> Saya bersedia hadir sesuai jadwal</label>
+      <p id="err" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+      <button class="w-full rounded-lg bg-accent py-3 font-bold text-slate-900 hover:brightness-95">Kirim pendaftaran</button>
+    </form>
+  </div>
+</main>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('kegiatan');
+const TABS = [['Dibuka', 'Akan datang'], ['Ditutup', 'Ditutup'], ['Selesai', 'Selesai']]; let tab = 'Dibuka';
+function drawTabs() { document.getElementById('tabs').innerHTML = TABS.map(t => `<button data-t="${t[0]}" class="px-1 pb-3 ${t[0] === tab ? 'border-b-[3px] border-brand font-bold text-brand' : 'font-medium text-slate-600'}">${t[1]}</button>`).join(''); }
+function drawList() {
+  const d = DB.all('activities').filter(a => a.status === tab).sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+  document.getElementById('list').innerHTML = d.length ? d.map(Site.cardKegiatan).join('') : '<p class="rounded-xl bg-white p-8 text-center text-slate-500">Belum ada kegiatan pada kategori ini.</p>';
+}
+document.getElementById('tabs').onclick = e => { if (e.target.dataset.t) { tab = e.target.dataset.t; drawTabs(); drawList(); } };
+drawTabs(); drawList();
+const kg = document.getElementById('kg'), u = Auth.user();
+kg.innerHTML = DB.all('activities').filter(a => a.status === 'Dibuka' && a.terisi < a.kuota).map(a => `<option value="${a.id}">${U.esc(a.nama)} (${U.tgl(a.tanggal)})</option>`).join('');
+if (U.qs('daftar')) kg.value = U.qs('daftar');
+if (u) { document.getElementById('nama').value = u.nama; document.getElementById('email').value = u.email; const f = DB.find('users', u.id); if (f) document.getElementById('wa').value = f.wa || ''; }
+document.getElementById('form-relawan').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  let msg = '';
+  if (!kg.value) msg = 'Belum ada kegiatan yang membuka pendaftaran.';
+  else if (!v('nama')) msg = 'Nama lengkap wajib diisi.';
+  else if (!/^\S+@\S+\.\S+$/.test(v('email'))) msg = 'Format email belum benar.';
+  else if (!/^[0-9+\-\s]{9,16}$/.test(v('wa'))) msg = 'Nomor WhatsApp belum benar.';
+  else if (!document.getElementById('hadir').checked) msg = 'Centang pernyataan bersedia hadir.';
+  else if (DB.all('volunteers').some(r => r.kegiatanId == kg.value && r.email.toLowerCase() === v('email').toLowerCase())) msg = 'Email ini sudah terdaftar pada kegiatan tersebut.';
+  Site.err('err', msg); if (msg) return;
+  DB.add('volunteers', { nama: v('nama'), email: v('email'), wa: v('wa'), kegiatanId: +kg.value, peran: v('peran'), alasan: v('alasan'), status: 'Menunggu' });
+  e.target.reset(); if (u) { document.getElementById('nama').value = u.nama; document.getElementById('email').value = u.email; }
+  Site.toast('Pendaftaran terkirim. Tunggu konfirmasi pengurus.');
+});
+
+</script>
+</body>
+</html>

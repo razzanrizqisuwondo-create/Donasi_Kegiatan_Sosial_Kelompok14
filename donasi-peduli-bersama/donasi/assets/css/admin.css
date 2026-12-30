@@ -1,0 +1,13 @@
+/* Penyesuaian warna AdminLTE agar senada dengan frontend */
+.main-sidebar, .main-sidebar .brand-link { background: #12302B !important; }
+.brand-link { border-bottom: 1px solid rgba(255,255,255,.1) !important; }
+.brand-text { color: #fff; font-size: 1.15rem; }
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background-color: #0F6B5C !important; color: #fff; }
+.btn-primary { background-color: #0F6B5C; border-color: #0F6B5C; }
+.btn-primary:hover { background-color: #0A4F44; border-color: #0A4F44; }
+.btn-success { background-color: #0F6B5C; border-color: #0F6B5C; }
+.text-brand { color: #0F6B5C !important; }
+.progress-sm { height: 6px; }
+.table td, .table th { vertical-align: middle !important; }
+.badge { font-size: 85%; font-weight: 600; padding: .35em .7em; }
+.content-header h1 { font-size: 1.6rem; font-weight: 700; }

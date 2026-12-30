@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampanye | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto max-w-6xl px-4 py-10">
+  <p class="text-sm text-slate-500"><a href="index.html" class="hover:underline">Beranda</a> / Kampanye</p>
+  <h1 class="mt-2 text-4xl font-extrabold">Semua kampanye</h1>
+  <p class="mt-1 text-slate-600">Pilih kampanye yang ingin kamu dukung.</p>
+  <div class="mt-6 grid gap-3 md:grid-cols-[1fr_220px_200px]">
+    <input id="q" type="search" placeholder="Cari kampanye..." aria-label="Cari kampanye" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+    <select id="sort" aria-label="Urutkan" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><option value="terbaru">Urutkan: Terbaru</option><option value="hampir">Hampir berakhir</option><option value="terbanyak">Donasi terbanyak</option></select>
+    <select id="status" aria-label="Status" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><option value="Aktif">Status: Aktif</option><option value="Selesai">Selesai</option><option value="Semua">Semua</option></select>
+  </div>
+  <div id="chips" class="mt-4 flex flex-wrap gap-2"></div>
+  <p id="count" class="mt-5 text-sm text-slate-600"></p>
+  <div id="grid" class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <div id="pager" class="mt-8 flex justify-center gap-2"></div>
+</main>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('kampanye');
+const PER = 6; let q = '', cat = 'Semua', page = 1;
+const all = () => DB.all('campaigns').filter(c => c.status !== 'Draft');
+const cats = ['Semua', ...new Set(all().map(c => c.kategori))];
+function list() {
+  const st = document.getElementById('status').value, sort = document.getElementById('sort').value;
+  let d = all().filter(c => (st === 'Semua' || c.status === st) && (cat === 'Semua' || c.kategori === cat) && c.judul.toLowerCase().includes(q.toLowerCase()));
+  if (sort === 'terbaru') d.sort((a, b) => b.id - a.id);
+  if (sort === 'hampir') d.sort((a, b) => U.sisaHari(a.deadline) - U.sisaHari(b.deadline));
+  if (sort === 'terbanyak') d.sort((a, b) => b.terkumpul - a.terkumpul);
+  return d;
+}
+function render() {
+  const d = list(), pages = Math.max(1, Math.ceil(d.length / PER)); if (page > pages) page = pages;
+  document.getElementById('chips').innerHTML = cats.map(c => `<button data-c="${U.esc(c)}" class="rounded-full border px-4 py-1.5 text-sm ${c === cat ? 'border-brand bg-brand font-bold text-white' : 'border-slate-300 bg-white font-medium'}">${U.esc(c)}</button>`).join('');
+  document.getElementById('count').textContent = `Menampilkan ${d.length} kampanye`;
+  document.getElementById('grid').innerHTML = d.length ? d.slice((page - 1) * PER, page * PER).map(Site.cardKampanye).join('') : '<p class="col-span-full rounded-xl bg-white p-8 text-center text-slate-500">Tidak ada kampanye yang cocok.</p>';
+  document.getElementById('pager').innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button data-p="${i + 1}" class="h-9 w-9 rounded-full border text-sm font-bold ${i + 1 === page ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white'}">${i + 1}</button>`).join('') : '';
+}
+document.getElementById('q').oninput = e => { q = e.target.value; page = 1; render(); };
+document.getElementById('sort').onchange = () => { page = 1; render(); };
+document.getElementById('status').onchange = () => { page = 1; render(); };
+document.getElementById('chips').onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; page = 1; render(); } };
+document.getElementById('pager').onclick = e => { if (e.target.dataset.p) { page = +e.target.dataset.p; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+render();
+
+</script>
+</body>
+</html>

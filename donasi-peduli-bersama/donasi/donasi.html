@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donasi | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto max-w-6xl px-4 py-10">
+  <p class="text-sm text-slate-500"><a href="index.html" class="hover:underline">Beranda</a> / <a href="kampanye.html" class="hover:underline">Kampanye</a> / Donasi</p>
+  <h1 class="mt-2 text-3xl font-extrabold md:text-4xl">Form donasi</h1>
+  <div id="sukses" class="mt-6 hidden rounded-2xl border border-brand/30 bg-brand-soft p-8"></div>
+  <form id="form" class="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]" novalidate>
+    <div class="space-y-5">
+      <section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-extrabold">1. Pilih kampanye dan nominal</h2>
+        <div><label for="kampanye" class="mb-1.5 block text-sm font-bold">Kampanye</label><select id="kampanye" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></select></div>
+        <div><span class="mb-1.5 block text-sm font-bold">Nominal donasi</span><div id="chips" class="flex flex-wrap gap-2"></div></div>
+        <div><label for="nominal" class="mb-1.5 block text-sm font-bold">Atau isi nominal lain (Rp)</label><input id="nominal" type="number" min="10000" step="1000" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" placeholder="Minimal 10.000"></div>
+      </section>
+      <section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-extrabold">2. Data donatur</h2>
+        <div><label for="nama" class="mb-1.5 block text-sm font-bold">Nama lengkap</label><input id="nama" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" autocomplete="name"></div>
+        <div class="grid gap-4 sm:grid-cols-2"><div><label for="email" class="mb-1.5 block text-sm font-bold">Email</label><input id="email" type="email" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" autocomplete="email"></div>
+          <div><label for="wa" class="mb-1.5 block text-sm font-bold">Nomor WhatsApp (opsional)</label><input id="wa" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" inputmode="tel"></div></div>
+        <div><label for="pesan" class="mb-1.5 block text-sm font-bold">Pesan atau doa (opsional)</label><textarea id="pesan" rows="3" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></textarea></div>
+        <label class="flex items-center gap-2 text-sm"><input id="anonim" type="checkbox" class="h-4 w-4 accent-[#0F6B5C]"> Sembunyikan nama saya (donasi anonim)</label>
+      </section>
+      <section class="space-y-3 rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-extrabold">3. Metode pembayaran</h2>
+        <div id="metode" class="grid gap-2 sm:grid-cols-3"></div>
+      </section>
+    </div>
+    <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+      <div class="space-y-3 rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-lg font-extrabold">Ringkasan</h2>
+        <dl class="space-y-2 text-sm"><div class="flex justify-between gap-4"><dt class="text-slate-500">Kampanye</dt><dd id="r-k" class="text-right font-bold"></dd></div><div class="flex justify-between"><dt class="text-slate-500">Metode</dt><dd id="r-m" class="font-bold"></dd></div><div class="flex justify-between border-t pt-3 text-base"><dt class="font-bold">Total</dt><dd id="r-t" class="font-extrabold text-brand"></dd></div></dl></div>
+      <div class="space-y-3 rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-lg font-extrabold">Bayar dan unggah bukti</h2>
+        <div id="bayar" class="rounded-xl bg-brand-soft p-4 text-sm"></div>
+        <div><label for="bukti" class="mb-1.5 block text-sm font-bold">Bukti transfer (opsional)</label><input id="bukti" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:font-bold file:text-white"></div>
+        <p id="err" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+        <button class="w-full rounded-lg bg-accent py-3 font-bold text-slate-900 hover:brightness-95">Kirim donasi</button></div>
+    </aside>
+  </form>
+</main>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('kampanye');
+const u = Auth.user(), cs = DB.all('campaigns').filter(c => c.status === 'Aktif');
+const sel = document.getElementById('kampanye'), nom = document.getElementById('nominal'), METODE = ['QRIS', 'Transfer bank', 'E-wallet'];
+sel.innerHTML = cs.map(c => `<option value="${c.id}">${U.esc(c.judul)}</option>`).join('');
+if (U.qs('id') && cs.some(c => c.id == U.qs('id'))) sel.value = U.qs('id');
+if (u) { document.getElementById('nama').value = u.nama; document.getElementById('email').value = u.email; }
+let metode = 'QRIS';
+const NOMS = [50000, 100000, 250000, 500000];
+document.getElementById('chips').innerHTML = NOMS.map(n => `<button type="button" data-n="${n}" class="rounded-lg border border-brand px-4 py-2 text-sm font-bold text-brand">${U.rupiah(n)}</button>`).join('');
+document.getElementById('chips').onclick = e => { if (e.target.dataset.n) { nom.value = e.target.dataset.n; sync(); } };
+document.getElementById('metode').innerHTML = METODE.map(m => `<label class="cursor-pointer rounded-lg border p-3 text-center text-sm font-bold has-[:checked]:border-brand has-[:checked]:bg-brand-soft"><input type="radio" name="metode" value="${m}" class="sr-only" ${m === metode ? 'checked' : ''}>${m}</label>`).join('');
+document.getElementById('metode').onchange = e => { metode = e.target.value; sync(); };
+function sync() {
+  const c = U.kampanye(sel.value);
+  document.getElementById('r-k').textContent = c ? c.judul : '-';
+  document.getElementById('r-m').textContent = metode;
+  document.getElementById('r-t').textContent = nom.value ? U.rupiah(nom.value) : '-';
+  document.getElementById('bayar').innerHTML = metode === 'QRIS' ? '<div class="mx-auto flex h-40 w-40 items-center justify-center rounded-lg bg-white text-center text-xs text-slate-500">[Kode QRIS]<br>Pindai dengan aplikasi pembayaran</div>'
+    : metode === 'Transfer bank' ? '<b>Bank Contoh</b><br>No. rek. 000-000-0000<br>a.n. Yayasan Peduli Bersama' : '<b>E-wallet</b><br>Nomor: 0812-0000-0000<br>a.n. Yayasan Peduli Bersama';
+}
+sel.onchange = sync; nom.oninput = sync; sync();
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value.trim(), email = document.getElementById('email').value.trim(), n = +nom.value;
+  let msg = '';
+  if (!sel.value) msg = 'Belum ada kampanye aktif.';
+  else if (!n || n < 10000) msg = 'Nominal donasi minimal Rp 10.000.';
+  else if (!nama) msg = 'Nama lengkap wajib diisi.';
+  else if (!/^\S+@\S+\.\S+$/.test(email)) msg = 'Format email belum benar.';
+  Site.err('err', msg); if (msg) return;
+  const f = document.getElementById('bukti').files[0];
+  const d = DB.add('donations', { donatur: nama, email, wa: document.getElementById('wa').value.trim(), campaignId: +sel.value, nominal: n, metode, tanggal: new Date().toISOString().slice(0, 10), status: 'Menunggu', pesan: document.getElementById('pesan').value.trim(), anonim: document.getElementById('anonim').checked, bukti: f ? f.name : '' });
+  const c = U.kampanye(d.campaignId), box = document.getElementById('sukses');
+  box.innerHTML = `<h2 class="text-2xl font-extrabold text-brand">Terima kasih, ${U.esc(nama)}!</h2><p class="mt-2">Donasi <b>${U.rupiah(n)}</b> untuk <b>${U.esc(c.judul)}</b> sudah kami terima dengan status <b>Menunggu verifikasi</b>. Admin akan memverifikasinya dalam 1x24 jam.</p><div class="mt-4 flex flex-wrap gap-3"><a href="akun.html" class="rounded-lg bg-brand px-5 py-2.5 font-bold text-white">Lihat riwayat donasi</a><a href="kampanye.html" class="rounded-lg border border-brand px-5 py-2.5 font-bold text-brand">Lihat kampanye lain</a></div>`;
+  box.classList.remove('hidden'); document.getElementById('form').classList.add('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>

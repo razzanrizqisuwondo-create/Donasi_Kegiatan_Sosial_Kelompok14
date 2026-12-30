@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang Kami dan Kontak | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<section class="bg-brand text-white"><div class="mx-auto max-w-6xl px-4 py-14">
+  <h1 class="text-4xl font-extrabold md:text-5xl">Tentang Kami</h1>
+  <p class="mt-3 max-w-2xl text-lg text-emerald-50/90">Peduli Bersama adalah platform donasi dan kegiatan sosial yang mempertemukan donatur, relawan, dan penerima manfaat secara transparan.</p>
+</div></section>
+
+<main class="mx-auto max-w-6xl space-y-16 px-4 py-14">
+  <section class="grid items-center gap-10 md:grid-cols-2">
+    <img src="assets/img/kisah-kami-relawan.png" alt="Ilustrasi kegiatan Peduli Bersama" class="aspect-[16/10] w-full rounded-2xl object-cover">
+    <div class="space-y-3"><h2 class="text-3xl font-extrabold">Kisah kami</h2>
+      <p class="leading-7 text-slate-700">Peduli Bersama berawal dari kelompok kecil relawan yang rutin membagikan sembako dan mengajar anak-anak di lingkungan sekitar. Seiring bertambahnya donatur, kami membangun platform ini agar setiap donasi dapat dipantau dan dilaporkan dengan terbuka.</p>
+      <p class="leading-7 text-slate-700">Kini kami menjalankan program pendidikan, kesehatan, lingkungan, dan tanggap bencana bersama relawan dari berbagai komunitas.</p></div>
+  </section>
+
+  <section class="grid gap-6 md:grid-cols-2">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-2xl font-extrabold">Visi</h2><p class="mt-2 leading-7 text-slate-700">Menjadi wadah kebaikan yang dipercaya, tempat setiap orang dapat membantu sesama dengan mudah dan transparan.</p></div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6"><h2 class="text-2xl font-extrabold">Misi</h2><ul class="mt-2 list-disc space-y-1 pl-5 leading-7 text-slate-700"><li>Menyalurkan donasi tepat sasaran dan dilaporkan terbuka.</li><li>Menggerakkan relawan untuk kegiatan sosial berkelanjutan.</li><li>Membagikan kabar dan cerita dari lapangan.</li></ul></div>
+  </section>
+
+  <section><h2 class="text-center text-3xl font-extrabold">Pengurus</h2>
+    <div id="pengurus" class="mt-8 grid grid-cols-2 gap-6 text-center md:grid-cols-4"></div></section>
+
+  <section class="grid gap-8 md:grid-cols-2">
+    <div class="space-y-5">
+      <h2 class="text-3xl font-extrabold">Hubungi kami</h2>
+      <dl class="space-y-4 text-slate-700">
+        <div><dt class="font-bold">Alamat</dt><dd>Jl. Abdul Muis No. 1, Jakarta</dd></div>
+        <div><dt class="font-bold">Email</dt><dd>info@peduli.id</dd></div>
+        <div><dt class="font-bold">WhatsApp</dt><dd>0812-xxxx-xxxx</dd></div>
+        <div><dt class="font-bold">Jam layanan</dt><dd>Senin sampai Jumat, 09.00 sampai 16.00 WIB</dd></div>
+      </dl>
+      <div class="h-64 w-full overflow-hidden rounded-xl border border-slate-200 bg-brand-soft">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6514136310193!2d106.8191264!3d-6.177396300000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42ab9b56b53%3A0xf7c3e81a9a4c3f30!2sGedung%20Berca%2C%20Jl.%20Abdul%20Muis%20No.1%2C%20RT.5%2FRW.2%2C%20Pekayon%20Jaya%2C%20Kec.%20Bekasi%20Sel.%2C%20Kota%20Tangerang%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2010160!5e0!3m2!1sid!2sid!4v1798571443271!5m2!1sid!2sid" 
+          class="h-full w-full border-0" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade" 
+          aria-label="Peta lokasi kantor Peduli Bersama">
+        </iframe>
+      </div>
+    </div>
+
+    <form id="form" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-6" novalidate>
+      <h2 class="text-2xl font-extrabold">Kirim pesan</h2>
+      <div><label for="nama" class="mb-1.5 block text-sm font-bold">Nama</label><input id="nama" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" autocomplete="name"></div>
+      <div><label for="email" class="mb-1.5 block text-sm font-bold">Email</label><input id="email" type="email" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" autocomplete="email"></div>
+      <div><label for="topik" class="mb-1.5 block text-sm font-bold">Topik</label><select id="topik" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"><option>Pertanyaan umum</option><option>Donasi</option><option>Relawan</option><option>Kerja sama</option></select></div>
+      <div><label for="pesan" class="mb-1.5 block text-sm font-bold">Pesan</label><textarea id="pesan" rows="5" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"></textarea></div>
+      <p id="err" class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert"></p>
+      <button class="rounded-lg bg-accent px-6 py-3 font-bold text-slate-900 hover:brightness-95">Kirim pesan</button>
+    </form>
+  </section>
+</main>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+Site.init('tentang');
+document.getElementById('pengurus').innerHTML = [['Ketua', 'Rahmat Campa'], ['Sekretaris', 'Raga Sambang'], ['Bendahara', 'Razzan Rizqi'], ['Koordinator relawan', 'Rafi Athaillah'], ['Koordinator relawan', 'Rasya Ramadhan']]
+  .map(p => `<div><div class="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-brand-soft text-3xl font-extrabold text-brand">${p[1][0]}</div><div class="mt-3 font-bold">${p[1]}</div><div class="text-sm text-slate-600">${p[0]}</div></div>`).join('');
+
+const u = Auth.user();
+if (u) {
+  document.getElementById('nama').value = u.nama;
+  document.getElementById('email').value = u.email;
+}
+
+const v = id => document.getElementById(id).value.trim();
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  let msg = '';
+  if (!v('nama')) msg = 'Nama wajib diisi.';
+  else if (!v('email') || !v('email').includes('@')) msg = 'Email tidak valid.';
+  else if (v('pesan').length < 10) msg = 'Pesan minimal 10 karakter.';
+
+  Site.err('err', msg);
+  if (msg) return;
+
+  DB.add('pesan', { nama: v('nama'), email: v('email'), topik: v('topik'), pesan: v('pesan'), tanggal: new Date().toISOString().slice(0, 10), status: 'Baru' });
+  document.getElementById('pesan').value = '';
+  Site.toast('Pesan terkirim. Kami akan membalas lewat email.');
+});
+</script>
+</body>
+</html>

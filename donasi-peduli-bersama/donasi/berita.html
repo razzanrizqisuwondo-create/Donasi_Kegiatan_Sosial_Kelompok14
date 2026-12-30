@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berita | Peduli Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+  colors: { brand: { DEFAULT: '#0F6B5C', dark: '#0A4F44', soft: '#E9F3F0' }, accent: '#F2A33A' } } } };
+</script>
+</head>
+<body class="bg-[#FAFAF7] font-sans text-slate-800 antialiased">
+<header id="nav" class="sticky top-0 z-40 border-b border-slate-200 bg-white"></header>
+
+<main class="mx-auto max-w-6xl px-4 py-10">
+  <p class="text-sm text-slate-500"><a href="index.html" class="hover:underline">Beranda</a> / Berita</p>
+  <h1 class="mt-2 text-4xl font-extrabold">Berita dan cerita</h1>
+  <p class="mt-1 text-slate-600">Kabar terbaru dari kegiatan dan penyaluran donasi.</p>
+  <div class="mt-6 flex flex-wrap items-center gap-3"><input id="q" type="search" placeholder="Cari artikel..." aria-label="Cari artikel" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 max-w-xs"><div id="chips" class="flex flex-wrap gap-2"></div></div>
+  <div id="grid" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+</main>
+<div id="modal" class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-black/60 p-4">
+  <article class="my-8 w-full max-w-2xl rounded-2xl bg-white p-6" id="modal-body"></article>
+</div>
+
+<footer id="footer" class="mt-16 bg-[#12302B]"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+
+Site.init('berita');
+let q = '', cat = 'Semua';
+const arts = () => DB.all('articles').filter(a => a.status === 'Terbit').sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+const cats = ['Semua', ...new Set(arts().map(a => a.kategori))];
+function render() {
+  document.getElementById('chips').innerHTML = cats.map(c => `<button data-c="${U.esc(c)}" class="rounded-full border px-4 py-1.5 text-sm ${c === cat ? 'border-brand bg-brand font-bold text-white' : 'border-slate-300 bg-white font-medium'}">${U.esc(c)}</button>`).join('');
+  const d = arts().filter(a => (cat === 'Semua' || a.kategori === cat) && a.judul.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('grid').innerHTML = d.length ? d.map(a => `<button data-id="${a.id}" class="overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:shadow-md"><img src="${U.fotoArtikel(a.foto)}" onerror="this.onerror=null;this.src='${U.lokal(a.id)}'" alt="" loading="lazy" class="h-40 w-full bg-brand-soft object-cover"><div class="space-y-2 p-5"><span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">${U.esc(a.kategori)}</span><h2 class="text-lg font-bold leading-snug">${U.esc(a.judul)}</h2><p class="text-sm text-slate-500">${U.tgl(a.tanggal)} &middot; ${U.esc(a.penulis)}</p></div></button>`).join('') : '<p class="col-span-full rounded-xl bg-white p-8 text-center text-slate-500">Artikel tidak ditemukan.</p>';
+}
+document.getElementById('q').oninput = e => { q = e.target.value; render(); };
+document.getElementById('chips').onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
+const modal = document.getElementById('modal');
+document.getElementById('grid').onclick = e => {
+  const b = e.target.closest('[data-id]'); if (!b) return; const a = DB.find('articles', b.dataset.id);
+  document.getElementById('modal-body').innerHTML = `<div class="flex justify-end"><button id="x" class="rounded-lg border px-3 py-1 text-sm font-bold">Tutup</button></div><img src="${U.fotoArtikel(a.foto)}" onerror="this.onerror=null;this.src='${U.lokal(a.id)}'" alt="" class="mt-2 aspect-[2/1] w-full rounded-xl object-cover"><span class="mt-4 inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand">${U.esc(a.kategori)}</span><h2 class="mt-2 text-2xl font-extrabold leading-snug">${U.esc(a.judul)}</h2><p class="mt-1 text-sm text-slate-500">${U.tgl(a.tanggal)} &middot; ${U.esc(a.penulis)}</p><div class="mt-4 space-y-3 leading-7">${a.isi.split('\n').filter(Boolean).map(p => `<p>${U.esc(p)}</p>`).join('')}</div>`;
+  modal.classList.remove('hidden'); modal.classList.add('flex'); document.getElementById('x').onclick = close;
+};
+function close() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+modal.onclick = e => { if (e.target === modal) close(); };
+render();
+
+</script>
+</body>
+</html>
